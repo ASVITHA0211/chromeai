@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ChromAI | AI Color Palette Generator</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            Chrom<span>AI</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#generator">Generate</a>
+            <a href="#saved">Saved</a>
+            <a href="#about">About</a>
+        </div>
+
+        <button class="nav-button" onclick="scrollToGenerator()">
+            Generate Now
+        </button>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="generator">
+
+        <div class="hero-badge">
+            ✨ AI Powered Design Tool
+        </div>
+
+        <h1>
+            Create Stunning
+            <span>Color Palettes</span>
+            with AI
+        </h1>
+
+        <p class="hero-description">
+            Describe your idea, mood, brand or project and let ChromAI
+            generate a beautiful color palette for your next design.
+        </p>
+
+
+        <!-- AI Prompt Box -->
+
+        <div class="prompt-container">
+
+            <textarea
+                id="promptInput"
+                placeholder="Describe your design... Example: Modern luxury fashion brand"
+            ></textarea>
+
+            <button
+                class="generate-button"
+                onclick="generatePalette()"
+            >
+                ✨ Generate Palette
+            </button>
+
+        </div>
+
+
+        <!-- Quick Suggestions -->
+
+        <div class="suggestions">
+
+            <span>Try:</span>
+
+            <button onclick="setPrompt('Modern luxury fashion brand')">
+                Luxury Brand
+            </button>
+
+            <button onclick="setPrompt('Peaceful travel application')">
+                Travel App
+            </button>
+
+            <button onclick="setPrompt('Modern gaming website')">
+                Gaming
+            </button>
+
+            <button onclick="setPrompt('Warm coffee shop website')">
+                Coffee Shop
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Options Section -->
+
+    <section class="options-section">
+
+        <div class="option-group">
+
+            <h3>
+                🎭 Choose a Mood
+            </h3>
+
+            <div class="option-buttons" id="moodButtons">
+
+                <button class="option active" data-value="Calm">
+                    😌 Calm
+                </button>
+
+                <button class="option" data-value="Happy">
+                    😊 Happy
+                </button>
+
+                <button class="option" data-value="Luxury">
+                    💎 Luxury
+                </button>
+
+                <button class="option" data-value="Energetic">
+                    🔥 Energetic
+                </button>
+
+                <button class="option" data-value="Natural">
+                    🌿 Natural
+                </button>
+
+                <button class="option" data-value="Mysterious">
+                    🌙 Mysterious
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="option-group">
+
+            <h3>
+                💻 Design Category
+            </h3>
+
+            <div class="option-buttons" id="categoryButtons">
+
+                <button class="option active" data-value="Portfolio">
+                    💼 Portfolio
+                </button>
+
+                <button class="option" data-value="E-commerce">
+                    🛍️ E-commerce
+                </button>
+
+                <button class="option" data-value="Travel">
+                    ✈️ Travel
+                </button>
+
+                <button class="option" data-value="Restaurant">
+                    🍔 Restaurant
+                </button>
+
+                <button class="option" data-value="Healthcare">
+                    🏥 Healthcare
+                </button>
+
+                <button class="option" data-value="Gaming">
+                    🎮 Gaming
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Palette Section -->
+
+    <section class="palette-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="section-label">
+                    AI GENERATED
+                </p>
+
+                <h2>
+                    Your Color Palette
+                </h2>
+
+            </div>
+
+            <button
+                class="regenerate-button"
+                onclick="generatePalette()"
+            >
+                ↻ Regenerate
+            </button>
+
+        </div>
+
+
+        <!-- Color Cards -->
+
+        <div class="palette-grid" id="paletteGrid">
+
+
+            <!-- Primary -->
+
+            <div class="color-card" data-index="0">
+
+                <div
+                    class="color-preview"
+                    id="colorPreview0"
+                    style="background: #6C63FF;"
+                >
+
+                    <button
+                        class="lock-button"
+                        onclick="toggleLock(0)"
+                        id="lock0"
+                    >
+                        🔓
+                    </button>
+
+                </div>
+
+                <div class="color-info">
+
+                    <span>Primary</span>
+
+                    <div class="hex-row">
+
+                        <strong id="hex0">
+                            #6C63FF
+                        </strong>
+
+                        <button
+                            onclick="copyColor(0)"
+                            class="copy-button"
+                        >
+                            📋
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Secondary -->
+
+            <div class="color-card" data-index="1">
+
+                <div
+                    class="color-preview"
+                    id="colorPreview1"
+                    style="background: #FF6584;"
+                >
+
+                    <button
+                        class="lock-button"
+                        onclick="toggleLock(1)"
+                        id="lock1"
+                    >
+                        🔓
+                    </button>
+
+                </div>
+
+                <div class="color-info">
+
+                    <span>Secondary</span>
+
+                    <div class="hex-row">
+
+                        <strong id="hex1">
+                            #FF6584
+                        </strong>
+
+                        <button
+                            onclick="copyColor(1)"
+                            class="copy-button"
+                        >
+                            📋
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Accent -->
+
+            <div class="color-card" data-index="2">
+
+                <div
+                    class="color-preview"
+                    id="colorPreview2"
+                    style="background: #43D9AD;"
+                >
+
+                    <button
+                        class="lock-button"
+                        onclick="toggleLock(2)"
+                        id="lock2"
+                    >
+                        🔓
+                    </button>
+
+                </div>
+
+                <div class="color-info">
+
+                    <span>Accent</span>
+
+                    <div class="hex-row">
+
+                        <strong id="hex2">
+                            #43D9AD
+                        </strong>
+
+                        <button
+                            onclick="copyColor(2)"
+                            class="copy-button"
+                        >
+                            📋
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Background -->
+
+            <div class="color-card" data-index="3">
+
+                <div
+                    class="color-preview"
+                    id="colorPreview3"
+                    style="background: #F8F9FF;"
+                >
+
+                    <button
+                        class="lock-button"
+                        onclick="toggleLock(3)"
+                        id="lock3"
+                    >
+                        🔓
+                    </button>
+
+                </div>
+
+                <div class="color-info">
+
+                    <span>Background</span>
+
+                    <div class="hex-row">
+
+                        <strong id="hex3">
+                            #F8F9FF
+                        </strong>
+
+                        <button
+                            onclick="copyColor(3)"
+                            class="copy-button"
+                        >
+                            📋
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Text -->
+
+            <div class="color-card" data-index="4">
+
+                <div
+                    class="color-preview"
+                    id="colorPreview4"
+                    style="background: #171717;"
+                >
+
+                    <button
+                        class="lock-button"
+                        onclick="toggleLock(4)"
+                        id="lock4"
+                    >
+                        🔓
+                    </button>
+
+                </div>
+
+                <div class="color-info">
+
+                    <span>Text</span>
+
+                    <div class="hex-row">
+
+                        <strong id="hex4">
+                            #171717
+                        </strong>
+
+                        <button
+                            onclick="copyColor(4)"
+                            class="copy-button"
+                        >
+                            📋
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Palette Actions -->
+
+        <div class="palette-actions">
+
+            <button
+                class="save-button"
+                onclick="savePalette()"
+            >
+                ♡ Save Palette
+            </button>
+
+            <button
+                class="download-button"
+                onclick="downloadCSS()"
+            >
+                ↓ Download CSS
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI Explanation -->
+
+    <section class="explanation-section">
+
+        <div class="ai-icon">
+            ✨
+        </div>
+
+        <div>
+
+            <p class="section-label">
+                AI INSIGHT
+            </p>
+
+            <h2>
+                Why this palette?
+            </h2>
+
+            <p id="aiExplanation">
+
+                This balanced palette combines creativity, energy and
+                modern design. The primary color creates a strong visual
+                identity while the accent color adds personality and contrast.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Live Preview -->
+
+    <section class="preview-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="section-label">
+                    LIVE PREVIEW
+                </p>
+
+                <h2>
+                    See Your Colors in Action
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="website-preview">
+
+            <div class="preview-navbar">
+
+                <div class="preview-logo">
+                    Brand
+                </div>
+
+                <div class="preview-links">
+                    <span>Home</span>
+                    <span>About</span>
+                    <span>Services</span>
+                </div>
+
+            </div>
+
+
+            <div class="preview-hero">
+
+                <div class="preview-content">
+
+                    <span class="preview-tag">
+                        DESIGN THE FUTURE
+                    </span>
+
+                    <h2>
+                        Create Something
+                        <br>
+                        Amazing.
+                    </h2>
+
+                    <p>
+                        Your generated color palette automatically transforms
+                        this live preview.
+                    </p>
+
+                    <button>
+                        Get Started →
+                    </button>
+
+                </div>
+
+
+                <div class="preview-shapes">
+
+                    <div class="shape shape-one"></div>
+
+                    <div class="shape shape-two"></div>
+
+                    <div class="shape shape-three"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="preview-cards">
+
+                <div class="mini-card">
+                    <div class="mini-icon">✦</div>
+                    <h4>Creative</h4>
+                    <p>Modern visual design.</p>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-icon">◈</div>
+                    <h4>Powerful</h4>
+                    <p>Strong brand identity.</p>
+                </div>
+
+                <div class="mini-card">
+                    <div class="mini-icon">✺</div>
+                    <h4>Unique</h4>
+                    <p>Beautiful color harmony.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Saved Palettes -->
+
+    <section class="saved-section" id="saved">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="section-label">
+                    COLLECTION
+                </p>
+
+                <h2>
+                    Saved Palettes
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="saved-palettes"
+            id="savedPalettes"
+        >
+
+            <p class="empty-message">
+                No saved palettes yet. Generate and save your first palette!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+
+    <section class="about-section" id="about">
+
+        <h2>
+            Designed with AI.
+            <span>Created for Creativity.</span>
+        </h2>
+
+        <p>
+            ChromAI helps designers and developers discover beautiful
+            color combinations for their next creative project.
+        </p>
+
+    </section>
+
+
+    <!-- Toast -->
+
+    <div class="toast" id="toast">
+        Copied successfully!
+    </div>
+
+
+    <footer>
+
+        <div class="footer-logo">
+            Chrom<span>AI</span>
+        </div>
+
+        <p>
+            AI Powered Color Palette Generator
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
